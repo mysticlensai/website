@@ -303,158 +303,189 @@
         .yt-info h4 { color: #fff; margin-bottom: 5px; font-size: 1.1rem; }
         .yt-info p { color: #888; font-size: 0.9rem; }
 
-        /* --- NEW AI FILM SERVICES SECTION (REDESIGNED) --- */
-        .ai-scope-section {
-            padding: 100px 0;
+        /* --- AI PRODUCTION SERVICES (merged AI Services + Capabilities) --- */
+        .services {
+            padding: 110px 0;
             background-color: #060606;
-            background-image: radial-gradient(circle at 50% 0%, #161616 0%, transparent 70%);
+            background-image: radial-gradient(circle at 50% 0%, #1a1608 0%, transparent 60%);
             border-top: 1px solid #222;
         }
 
-        .scope-grid {
+        /* Pipeline strip */
+        .pipeline {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 40px;
-            margin-top: 60px;
-        }
-
-        .scope-card {
-            background: linear-gradient(145deg, #131313, #0a0a0a);
-            padding: 50px 30px;
-            border: 1px solid #222;
-            border-radius: 8px;
-            transition: all 0.4s ease;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0;
+            margin: 0 auto 70px;
             position: relative;
-            overflow: hidden;
-            text-align: center;
         }
-
-        .scope-card:hover {
-            transform: translateY(-10px);
-            border-color: #333;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        .pipeline::before {
+            content: '';
+            position: absolute;
+            top: 22px; left: 10%; right: 10%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            opacity: 0.6;
         }
-
-        /* Glowing Icon Container */
-        .scope-icon-box {
-            width: 80px;
-            height: 80px;
-            margin: 0 auto 30px;
-            background: rgba(245, 197, 24, 0.05);
+        .pipe-step { text-align: center; position: relative; padding: 0 10px; }
+        .pipe-dot {
+            width: 44px; height: 44px;
+            margin: 0 auto 16px;
             border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 1px solid rgba(245, 197, 24, 0.1);
-            transition: 0.4s;
+            background: #0b0b0b;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.85rem; font-weight: 700;
+            box-shadow: 0 0 18px rgba(245, 197, 24, 0.15);
+            position: relative; z-index: 1;
+            transition: 0.3s;
         }
-        
-        .scope-card:hover .scope-icon-box {
-            background: rgba(245, 197, 24, 0.15);
-            border-color: var(--accent);
-            box-shadow: 0 0 20px rgba(245, 197, 24, 0.2);
-        }
-
-        .scope-icon-box svg {
-            width: 36px;
-            height: 36px;
-            fill: var(--accent);
-        }
-
-        .scope-card h3 {
-            font-size: 1.4rem;
-            color: #fff;
-            margin-bottom: 30px;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-        }
-
-        .scope-card ul {
-            text-align: left;
-            margin: 0 auto;
-            display: inline-block;
-            width: 100%;
-        }
-
-        /* --- THE ROCKSTAR LIST ITEM HOVER EFFECTS --- */
-        .scope-card ul li {
-            padding: 12px 15px;
-            border-bottom: 1px solid #1a1a1a;
-            color: #bbb;
-            font-size: 0.95rem;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            border-left: 0px solid transparent; /* Prepare for the left border animation */
-            position: relative;
-        }
-
-        .scope-card ul li:last-child { border-bottom: none; }
-
-        /* The SVG Icon inside list item */
-        .scope-card ul li svg {
-            width: 14px;
-            height: 14px;
-            fill: var(--accent);
-            opacity: 0.5;
-            transition: all 0.3s ease;
-            flex-shrink: 0;
-        }
-
-        /* HOVER STATE: The Magic Happens Here */
-        .scope-card ul li:hover {
-            background: rgba(255, 255, 255, 0.03); /* Subtle highlight */
-            color: #fff;
-            padding-left: 25px; /* Slide effect */
-            border-left: 4px solid var(--accent); /* Gold bar indicator */
-        }
-
-        .scope-card ul li:hover svg {
-            opacity: 1;
-            transform: scale(1.3); /* Icon pop */
-            filter: drop-shadow(0 0 8px var(--accent-glow)); /* Glowing icon */
-        }
-        /* ------------------------------------------- */
-
-        @media (max-width: 900px) {
-            .scope-grid { grid-template-columns: 1fr; }
-        }
-
-        /* --- SERVICES (CAPABILITIES) --- */
-        .services { padding: 100px 0; background: #050505; border-top: 1px solid #222; }
+        .pipe-step:hover .pipe-dot { background: var(--accent); color: #000; box-shadow: 0 0 25px var(--accent-glow); }
+        .pipe-step h5 { color: #fff; font-size: 0.95rem; letter-spacing: 0.5px; margin-bottom: 4px; }
+        .pipe-step p { color: var(--text-muted); font-size: 0.8rem; line-height: 1.4; }
 
         .services-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 30px;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
         }
 
         .service-card {
-            background: var(--bg-card);
-            padding: 40px 30px;
+            background: linear-gradient(145deg, #131313, #0a0a0a);
+            padding: 36px 28px;
             border: 1px solid #222;
+            border-radius: 8px;
             transition: 0.3s;
             position: relative;
             overflow: hidden;
         }
-
         .service-card::before {
             content: '';
             position: absolute;
-            top: 0; left: 0; width: 3px; height: 100%;
+            top: 0; left: 0; width: 100%; height: 2px;
             background: var(--accent);
             opacity: 0;
             transition: 0.3s;
         }
-
-        .service-card:hover { transform: translateY(-5px); background: #161616; }
+        .service-card:hover { transform: translateY(-6px); border-color: #333; box-shadow: 0 20px 40px rgba(0,0,0,0.6); }
         .service-card:hover::before { opacity: 1; }
 
-        .service-icon { font-size: 2.5rem; color: var(--accent); margin-bottom: 25px; }
-        .service-card h4 { color: #fff; font-size: 1.3rem; margin-bottom: 15px; }
-        .service-card p { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 15px; }
-        .tech-detail { font-size: 0.85rem; color: #666; border-top: 1px solid #333; padding-top: 15px; }
+        .service-icon {
+            width: 54px; height: 54px;
+            border-radius: 50%;
+            background: rgba(245, 197, 24, 0.06);
+            border: 1px solid rgba(245, 197, 24, 0.15);
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 22px;
+        }
+        .service-icon svg { width: 26px; height: 26px; fill: var(--accent); }
+        .service-card h4 { color: #fff; font-size: 1.25rem; margin-bottom: 12px; }
+        .service-card p { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 15px; }
+        .tech-detail { font-size: 0.82rem; color: #8a8a8a; border-top: 1px solid #262626; padding-top: 14px; }
+        .tech-detail strong { color: var(--accent); font-weight: 600; }
+
+        .chip-block { margin-top: 56px; text-align: center; }
+        .chip-label {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+        .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+        .chip {
+            padding: 8px 16px;
+            border: 1px solid #2a2a2a;
+            border-radius: 999px;
+            color: #ccc;
+            font-size: 0.85rem;
+            background: #0d0d0d;
+            transition: 0.25s;
+        }
+        .chip:hover { border-color: var(--accent); color: #fff; box-shadow: 0 0 14px rgba(245, 197, 24, 0.15); }
+        .chip.gold { border-color: rgba(245, 197, 24, 0.4); color: #fff; }
+
+        @media (max-width: 1000px) {
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 700px) {
+            .services-grid { grid-template-columns: 1fr; }
+            .pipeline { grid-template-columns: 1fr; gap: 22px; }
+            .pipeline::before { display: none; }
+        }
+
+        /* --- MAKEMYFLIX (PLATFORM) --- */
+        .mmf-section {
+            padding: 110px 0;
+            background: linear-gradient(to bottom, #050505, #0d0b04);
+            border-top: 1px solid #222;
+        }
+        .mmf-card {
+            border: 1px solid #2a2a2a;
+            border-radius: 10px;
+            background: linear-gradient(145deg, #121212, #090909);
+            padding: 60px;
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+        .mmf-title { font-size: 2.8rem; color: #fff; line-height: 1.1; margin-bottom: 18px; }
+        .mmf-title span { color: var(--accent); }
+        .mmf-lead { color: #cfcfcf; font-size: 1.1rem; margin-bottom: 26px; }
+        .mmf-status { display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; }
+        .mmf-status div { display: flex; align-items: center; gap: 12px; color: #ddd; font-size: 0.95rem; }
+        .mmf-badge {
+            font-size: 0.7rem; letter-spacing: 1.5px; text-transform: uppercase;
+            padding: 4px 10px; border-radius: 999px; font-weight: 700; flex-shrink: 0;
+        }
+        .mmf-badge.live { background: var(--accent); color: #000; }
+        .mmf-badge.soon { border: 1px solid var(--accent); color: var(--accent); }
+        .mmf-btns { display: flex; flex-wrap: wrap; gap: 14px; }
+        .mmf-btns .btn.solid { background: var(--accent); color: #000; }
+        .mmf-btns .btn.solid:hover { box-shadow: 0 0 20px var(--accent-glow); }
+        .mmf-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .mmf-step {
+            border: 1px solid #262626; border-radius: 8px; padding: 20px;
+            background: #0b0b0b;
+        }
+        .mmf-step b { color: var(--accent); font-size: 0.8rem; letter-spacing: 1px; display: block; margin-bottom: 6px; }
+        .mmf-step h5 { color: #fff; font-size: 1.05rem; margin-bottom: 4px; }
+        .mmf-step p { color: var(--text-muted); font-size: 0.82rem; line-height: 1.45; }
+        .made-with {
+            margin-top: 34px;
+            border: 1px dashed rgba(245, 197, 24, 0.35);
+            border-radius: 10px;
+            padding: 26px 30px;
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
+        }
+        .made-with .mw-label { color: var(--accent); font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
+        .made-with h4 { color: #fff; font-size: 1.3rem; }
+        .made-with p { color: var(--text-muted); font-size: 0.88rem; }
+        .mw-links { display: flex; gap: 12px; flex-wrap: wrap; }
+        .mw-links .btn { margin-top: 0; padding: 10px 20px; }
+        .mmf-owner { margin-top: 22px; color: #666; font-size: 0.8rem; text-align: center; }
+
+        @media (max-width: 900px) {
+            .mmf-card { grid-template-columns: 1fr; padding: 36px 24px; }
+            .mmf-title { font-size: 2.2rem; }
+        }
+
+        /* --- FOOTER BOTTOM LINE --- */
+        .footer-bottom {
+            margin-top: 40px;
+            border-top: 1px solid #1a1a1a;
+            padding-top: 20px;
+            color: #555;
+            font-size: 0.8rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .footer-bottom .entity { color: #888; }
 
         /* --- FOUNDERS --- */
         .founders { padding: 120px 0; border-top: 1px solid #222;}
@@ -567,8 +598,8 @@
                 <div class="nav-links">
                     <a href="#work">Film Showcase</a>
                     <a href="#sanatan">Music Videos</a>
-                    <a href="#ai-scope">AI Services</a>
-                    <a href="#services">Capabilities</a>
+                    <a href="#services">Services</a>
+                    <a href="#makemyflix" style="color:#fff;">MakeMyFlix</a>
                     <a href="#about">Team</a>
                     <a href="#contact" style="color:var(--accent); border:1px solid var(--accent); padding: 5px 15px;">Contact</a>
                 </div>
@@ -721,101 +752,139 @@
         </div>
     </section>
 
-    <section id="ai-scope" class="ai-scope-section">
+    <section id="services" class="services">
         <div class="container">
-            <h2 class="section-title">AI Film Services</h2>
-            <p class="section-subtitle">End-to-end generative pipeline. From script to screen.</p>
-            
-            <div class="scope-grid">
-                <div class="scope-card">
-                    <div class="scope-icon-box">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4zM8 17H6v-2h2v2zm0-4H6v-2h2v2zm0-4H6V7h2v2zm10 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V7h2v2z"/></svg>
-                    </div>
-                    <h3>Production Formats</h3>
-                    <ul>
-                        <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>Cinematic Short Films</li>
-                        <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>Musical Videos</li>
-                        <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>Commercials & Brand Ads</li>
-                        <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>Mini/Micro Web Series</li>
-                        <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>Social Media Shorts/Reels</li>
-                        <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>Fashion Films</li>
-                    </ul>
+            <h2 class="section-title">AI Production Services</h2>
+            <p class="section-subtitle">One in-house generative pipeline, from script to final cut. Films, series, microdramas, animation and music, delivered in days, not months.</p>
+
+            <div class="pipeline">
+                <div class="pipe-step">
+                    <div class="pipe-dot">01</div>
+                    <h5>Story &amp; Script</h5>
+                    <p>Idea, screenplay and dialogue</p>
                 </div>
-                
-                <div class="scope-card">
-                    <div class="scope-icon-box">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
-                    </div>
-                    <h3>Visual Styles</h3>
-                    <ul>
-                        <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>Photorealistic</li>
-                        <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>2D Anime & Illustration</li>
-                        <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>3D Stylized Animation</li>
-                        <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>Hybrid (Real Footage + AI)</li>
-                        <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>Abstract & Surreal Art</li>
-                        <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>Custom Stylization</li>
-                    </ul>
+                <div class="pipe-step">
+                    <div class="pipe-dot">02</div>
+                    <h5>Characters &amp; Worlds</h5>
+                    <p>Consistent cast, locations and wardrobe</p>
                 </div>
-                
-                <div class="scope-card">
-                    <div class="scope-icon-box">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg>
-                    </div>
-                    <h3>Technical Offerings</h3>
-                    <ul>
-                        <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>Character Design</li>
-                        <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>Lip-Sync & Dubbing</li>
-                        <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>Digital Twins & Avatars</li>
-                        <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>360° Environment Gen</li>
-                        <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>Rapid Pre-visualization</li>
-                        <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>Generative VFX</li>
-                    </ul>
+                <div class="pipe-step">
+                    <div class="pipe-dot">03</div>
+                    <h5>Storyboard &amp; Previs</h5>
+                    <p>Shot-by-shot visual plan</p>
+                </div>
+                <div class="pipe-step">
+                    <div class="pipe-dot">04</div>
+                    <h5>Generation &amp; Motion</h5>
+                    <p>Cinematic AI video, shot by shot</p>
+                </div>
+                <div class="pipe-step">
+                    <div class="pipe-dot">05</div>
+                    <h5>Sound, Edit &amp; Delivery</h5>
+                    <p>Voice, music, lip-sync and final master</p>
+                </div>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z"/></svg></div>
+                    <h4>Films &amp; Web Series</h4>
+                    <p>Cinematic short films, mini web series and fashion films with the look of a big-budget production.</p>
+                    <div class="tech-detail"><strong>Edge:</strong> The same characters and look, held across every episode.</div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 1H7c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-2-2-2zm0 18H7V5h10v14zm-7-11v8l6-4-6-4z"/></svg></div>
+                    <h4>Microdrama</h4>
+                    <p>Vertical, episodic drama built for mobile platforms, with a hook in every episode.</p>
+                    <div class="tech-detail"><strong>Edge:</strong> Episodes produced at series scale on MakeMyFlix.</div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg></div>
+                    <h4>Animation</h4>
+                    <p>Stylized 2D animated shorts and cinematic 3D animated mini-series, for kids, mythology and fantasy.</p>
+                    <div class="tech-detail"><strong>Edge:</strong> Character consistency and AI-driven motion.</div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></div>
+                    <h4>Brand Films &amp; Music Videos</h4>
+                    <p>Ads, reels and music videos with original AI soundtracks, built for attention and impact.</p>
+                    <div class="tech-detail"><strong>Edge:</strong> Full audio-visual sync. Timelines cut from months to days.</div>
+                </div>
+            </div>
+
+            <div class="chip-block">
+                <div class="chip-label">Technical Capabilities</div>
+                <div class="chips">
+                    <span class="chip gold">Actor Digital Twins (with consent)</span>
+                    <span class="chip gold">Series-Long Character Consistency</span>
+                    <span class="chip">Character Design</span>
+                    <span class="chip">Lip-Sync &amp; Dubbing</span>
+                    <span class="chip">360° Environment Generation</span>
+                    <span class="chip">Rapid Pre-visualization</span>
+                    <span class="chip">Generative VFX</span>
+                    <span class="chip">Original AI Music</span>
+                </div>
+            </div>
+
+            <div class="chip-block" style="margin-top: 30px;">
+                <div class="chip-label">Visual Styles</div>
+                <div class="chips">
+                    <span class="chip">Photorealistic</span>
+                    <span class="chip">2D Anime &amp; Illustration</span>
+                    <span class="chip">3D Stylized Animation</span>
+                    <span class="chip">Hybrid (Real Footage + AI)</span>
+                    <span class="chip">Abstract &amp; Surreal</span>
+                    <span class="chip">Custom Stylization</span>
                 </div>
             </div>
         </div>
     </section>
-    <section id="services" class="services">
+
+    <section id="makemyflix" class="mmf-section">
         <div class="container">
-            <h2 class="section-title">Production Ecosystem</h2>
-            <p class="section-subtitle">We develop the systems that build the stories.</p>
-            
-            <div class="services-grid">
-                <div class="service-card">
-                    <div class="service-icon">🎥</div>
-                    <h4>AI-Powered Filmmaking</h4>
-                    <p>Creating cinematic experiences that traditionally require massive budgets, now accessible through our generative tech.</p>
-                    <div class="tech-detail">
-                        <strong>Pipeline:</strong> Automated short film production systems & scene generation.
+            <div class="mmf-card">
+                <div>
+                    <span class="tag">Our AI Platform</span>
+                    <h2 class="mmf-title">Make<span>My</span>Flix</h2>
+                    <p class="mmf-lead">Our AI platform that turns an idea into finished microdrama episodes. Script, storyboard, voice and film, generated end to end. You just approve.</p>
+                    <div class="mmf-status">
+                        <div><span class="mmf-badge live">Live</span> Makes complete microdrama episodes</div>
+                        <div><span class="mmf-badge soon">Coming Soon</span> Full microdrama series, start to finish</div>
+                    </div>
+                    <div class="mmf-btns">
+                        <a href="https://www.makemyflix.com/" target="_blank" class="btn solid">Request an Invite</a>
+                        <a href="https://www.makemyflix.com/dashboard" target="_blank" class="btn">Sign In</a>
                     </div>
                 </div>
-
-                <div class="service-card">
-                    <div class="service-icon">⚡</div>
-                    <h4>AI-Crafted Animation</h4>
-                    <p>Stylized 2D animated short films and cinematic 3D animated mini-series, crafted using cutting-edge animation techniques.</p>
-                    <div class="tech-detail">
-                        <strong>Tech:</strong> Advanced character consistency & AI-driven motion workflows.
-                    </div>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">🚀</div>
-                    <h4>Brand <br>Acceleration</h4>
-                    <p>Visually striking brand ads built for attention, clarity, and impact — powered end-to-end by AI-driven creative pipelines.</p>
-                    <div class="tech-detail">
-                        <strong>Speed:</strong> Timeline reduction from months to days.
-                    </div>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">🎵</div>
-                    <h4>Original <br>Music</h4>
-                    <p>Crafting compelling AI-powered soundtracks and music videos that enhance emotion and elevate storytelling.</p>
-                    <div class="tech-detail">
-                        <strong>Output:</strong> Full audio-visual synchronization.
-                    </div>
+                <div class="mmf-steps">
+                    <div class="mmf-step"><b>01</b><h5>Idea</h5><p>Start with a one-line idea.</p></div>
+                    <div class="mmf-step"><b>02</b><h5>Screenplay</h5><p>AI writes the episode, scene by scene.</p></div>
+                    <div class="mmf-step"><b>03</b><h5>Storyboard</h5><p>Every shot planned with consistent characters.</p></div>
+                    <div class="mmf-step"><b>04</b><h5>Episode</h5><p>Finished, voiced episode, ready to publish.</p></div>
                 </div>
             </div>
+
+            <div class="made-with">
+                <div>
+                    <div class="mw-label">Made with MakeMyFlix</div>
+                    <h4>Goodwill Tales</h4>
+                    <p>Short, emotional Indian family stories, made with MakeMyFlix.</p>
+                </div>
+                <div class="mw-links">
+                    <a href="https://www.youtube.com/@Goodwill_Tales" target="_blank" class="btn">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        YouTube
+                    </a>
+                    <a href="https://www.instagram.com/goodwill_tales/" target="_blank" class="btn">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+                        Instagram
+                    </a>
+                </div>
+            </div>
+            <p class="mmf-owner">MakeMyFlix is a product of YoudioAI LLP.</p>
         </div>
     </section>
 
@@ -870,7 +939,7 @@
             </div>
             <div class="footer-col">
                 <h5>Partner With Us</h5>
-                <a href="#">
+                <a href="mailto:hello@mysticlens.ai">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-11.174l4.623 5.462zm-4.484-6.429h20.369l-10.202 12.007-10.167-12.007zm19.622 5.72l-4.622 5.46 4.622 5.711v-11.171zm-4.761 11.28h-13.639l4.768-5.89 1.931 2.274 1.93-2.274 4.982 5.89z"/></svg>
                     hello@mysticlens.ai
                 </a>
@@ -903,8 +972,8 @@
                 </a>
             </div>
         </div>
-        <div class="container" style="margin-top: 40px; border-top: 1px solid #1a1a1a; padding-top: 20px; text-align: center; color: #444; font-size: 0.8rem;">
-            &copy; 2026 Mystic Lens Entertainment. All rights reserved.
+        <div class="container footer-bottom">
+            <div>&copy; 2026 Mystic Lens Entertainment <span class="entity">&middot; A brand of YoudioAI LLP</span>. All rights reserved.</div>
         </div>
     </footer>
 
@@ -927,7 +996,7 @@
             });
         }, { threshold: 0.1 });
 
-        document.querySelectorAll('.service-card, .featured-card, .stat-item, .yt-card, .scope-card').forEach(el => {
+        document.querySelectorAll('.service-card, .featured-card, .stat-item, .yt-card, .pipe-step, .mmf-card, .made-with').forEach(el => {
             el.style.opacity = 0;
             el.style.transform = 'translateY(20px)';
             el.style.transition = 'all 0.6s ease-out';
