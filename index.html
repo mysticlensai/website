@@ -421,8 +421,9 @@
         /* --- MAKEMYFLIX (PLATFORM) --- */
         section { scroll-margin-top: 85px; }
         .mmf-section, .mmf-section * { font-family: 'Geist', ui-sans-serif, system-ui, sans-serif; }
-        .mmf-wordmark { height: 58px; width: auto; display: block; }
-        @media (max-width: 600px) { .mmf-wordmark { height: 44px; } }
+        /* Wordmark PNG has transparent padding (12px left, 9px bottom at 72px tall); offset it so the logo ink lines up with the text. */
+        .mmf-wordmark { --h: 58px; height: var(--h); width: auto; display: block; margin: 0 0 calc(var(--h) * -9 / 72) calc(var(--h) * -12 / 72); }
+        @media (max-width: 600px) { .mmf-wordmark { --h: 44px; } }
         .mmf-section {
             padding: 110px 0;
             background: linear-gradient(to bottom, #050505, #0d0b04);
