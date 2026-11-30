@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mystic Lens Entertainment | AI-Native Cinematic Studio</title>
     <link rel="icon" type="image/png" href="./favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         /* --- CSS VARIABLES & RESET --- */
         :root {
@@ -416,6 +419,10 @@
         }
 
         /* --- MAKEMYFLIX (PLATFORM) --- */
+        section { scroll-margin-top: 85px; }
+        .mmf-section, .mmf-section * { font-family: 'Geist', ui-sans-serif, system-ui, sans-serif; }
+        .mmf-wordmark { height: 58px; width: auto; display: block; }
+        @media (max-width: 600px) { .mmf-wordmark { height: 44px; } }
         .mmf-section {
             padding: 110px 0;
             background: linear-gradient(to bottom, #050505, #0d0b04);
@@ -601,7 +608,7 @@
                     <a href="#work">Film Showcase</a>
                     <a href="#sanatan">Music Videos</a>
                     <a href="#services">AI Services</a>
-                    <a href="#makemyflix" style="color:#fff;">MakeMyFlix</a>
+                    <a href="#makemyflix" style="color:#E0181B; font-weight:700;">MakeMyFlix</a>
                     <a href="#about">Team</a>
                     <a href="#contact" style="color:var(--accent); border:1px solid var(--accent); padding: 5px 15px;">Contact</a>
                 </div>
@@ -850,17 +857,17 @@
             <div class="mmf-card">
                 <div>
                     <span class="tag">Our AI Platform</span>
-                    <h2 class="mmf-title">Make<span>My</span>Flix</h2>
+                    <h2 class="mmf-title"><img src="https://www.makemyflix.com/brand/makemyflix-wordmark.png" alt="MakeMyFlix" class="mmf-wordmark" width="353" height="72"></h2>
                     <p class="mmf-lead">Our AI platform that turns an idea into finished microdrama episodes. Script, storyboard, voice and film, generated end to end. You just approve.</p>
                     <div class="mmf-status">
                         <div><span class="mmf-badge live">Live</span> Makes complete microdrama episodes</div>
                         <div><span class="mmf-badge soon">Coming Soon</span> Full microdrama series, start to finish</div>
                     </div>
                     <div class="mmf-btns">
-                        <a href="https://www.makemyflix.com/" target="_blank" class="btn solid">Request an Invite</a>
+                        <a href="https://www.makemyflix.com/" target="_blank" class="btn solid">Visit makemyflix.com</a>
                         <a href="https://www.makemyflix.com/dashboard" target="_blank" class="btn">Sign In</a>
                     </div>
-                    <a href="https://www.makemyflix.com/" target="_blank" class="mmf-site">Visit www.makemyflix.com &rarr;</a>
+                    <a href="https://www.makemyflix.com/" target="_blank" class="mmf-site">Request an Invite &rarr;</a>
                 </div>
                 <div class="mmf-steps">
                     <div class="mmf-step"><b>01</b><h5>Idea</h5><p>Start with a one-line idea.</p></div>
